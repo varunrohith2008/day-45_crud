@@ -29,7 +29,8 @@ const Dashboard = () => {
     const fetchItems = async () => {
         try {
             const token = localStorage.getItem('token');
-            const res = await axios.get('http://localhost:5000/api/items', {
+            const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+            const res = await axios.get(`${API_URL}/api/items`, {
                 headers: { Authorization: `Bearer ${token}` }
             });
             setItems(res.data);
@@ -59,12 +60,13 @@ const Dashboard = () => {
         try {
             const token = localStorage.getItem('token');
             const config = { headers: { Authorization: `Bearer ${token}` } };
+            const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 
             if (editId) {
-                await axios.put(`http://localhost:5000/api/items/${editId}`, formData, config);
+                await axios.put(`${API_URL}/api/items/${editId}`, formData, config);
                 setEditId(null);
             } else {
-                await axios.post('http://localhost:5000/api/items', formData, config);
+                await axios.post(`${API_URL}/api/items`, formData, config);
             }
 
             setFormData({ title: '', content: '' });
@@ -83,7 +85,8 @@ const Dashboard = () => {
         if (window.confirm('Are you sure you want to delete this item? This action is permanent!')) {
             try {
                 const token = localStorage.getItem('token');
-                await axios.delete(`http://localhost:5000/api/items/${id}`, {
+                const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+                await axios.delete(`${API_URL}/api/items/${id}`, {
                     headers: { Authorization: `Bearer ${token}` }
                 });
                 fetchItems();
